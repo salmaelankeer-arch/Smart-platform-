@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>البوابة الأكاديمية الذكية - نظام التقييم المتطور</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700&display=swap');
+        body { font-family: 'Tajawal', sans-serif; scroll-behavior: smooth; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .anti-cheat-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+        .cheat-warning-active { background: rgba(220, 38, 38, 0.2); border: 15px solid #dc2626; }
+        .hero-gradient { background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 100%); }
+        
+        /* Mobile Menu Animation */
+        #mobileMenu { transition: transform 0.3s ease-in-out; }
+        .menu-hidden { transform: translateX(100%); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen overflow-x-hidden">
+
+    <div id="cheatOverlay" class="anti-cheat-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="bg-indigo-900 text-white shadow-xl sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-reverse space-x-3">
+                <div class="bg-amber-400 p-2 rounded-lg text-indigo-900">
+                    <i class="fas fa-university text-xl"></i>
+                </div>
+                <h1 class="text-xl font-bold tracking-tight">البوابة الجامعية الذكية</h1>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-reverse space-x-8 font-medium">
+                <button onclick="showTab('home')" class="hover:text-amber-400 transition">الرئيسية</button>
+                <button onclick="showTab('explain')" class="hover:text-amber-400 transition">منصة الشرح</button>
+                <button onclick="showTab('assignments')" class="hover:text-amber-400 transition">التكليفات</button>
+                <button onclick="showTab('assessment')" class="bg-amber-500 text-indigo-950 px-4 py-2 rounded-full hover:bg-amber-400 transition font-bold shadow-lg">التقويم الذكي</button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="md:hidden cursor-pointer" onclick="toggleMobileMenu()">
+                <i class="fas fa-bars text-2xl"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Sidebar -->
+    <div id="mobileMenu" class="fixed inset-y-0 right-0 w-64 bg-indigo-950 z-[60] shadow-2xl menu-hidden md:hidden p-6 flex flex-col space-y-6 text-white">
+        <div class="flex justify-between items-center mb-4">
+            <span class="font-bold">القائمة</span>
+            <i class="fas fa-times cursor-pointer" onclick="toggleMobileMenu()"></i>
+        </div>
+        <button onclick="showTab('home'); toggleMobileMenu()" class="text-right py-2 border-b border-indigo-800">الرئيسية</button>
+        <button onclick="showTab('explain'); toggleMobileMenu()" class="text-right py-2 border-b border-indigo-800">منصة الشرح</button>
+        <button onclick="showTab('assignments'); toggleMobileMenu()" class="text-right py-2 border-b border-indigo-800">التكليفات</button>
+        <button onclick="showTab('assessment'); toggleMobileMenu()" class="text-right py-3 bg-amber-500 rounded-lg text-center text-indigo-900 font-bold">التقويم الذكي</button>
+    </div>
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <!-- Tab 0: الرئيسية -->
+        <div id="home" class="tab-content active">
+            <div class="hero-gradient text-white rounded-3xl p-8 md:p-16 mb-12 shadow-2xl relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl text-right">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">مرحباً بكم في كليتنا المتطورة</h2>
+                    <p class="text-lg text-indigo-100 leading-relaxed mb-8">نسعى لبناء جيل من المبدعين والباحثين القادرين على قيادة المستقبل من خلال توفير بيئة تعليمية ذكية ومبتكرة تعتمد على أحدث التقنيات.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-r-8 border-indigo-600">
+                    <h3 class="text-2xl font-bold mb-4">رؤية الكلية</h3>
+                    <p class="text-slate-600 leading-relaxed italic">"أن نكون المؤسسة التعليمية الرائدة إقليمياً في مجالات الابتكار التكنولوجي والبحث العلمي."</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-sm border-r-8 border-amber-500">
+                    <h3 class="text-2xl font-bold mb-4">رسالة الكلية</h3>
+                    <p class="text-slate-600 leading-relaxed">تلتزم الكلية بتقديم برامج أكاديمية متميزة تلبي احتياجات سوق العمل، مع توفير بيئة بحثية تحفز على الابتكار.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 1: الشرح -->
+        <div id="explain" class="tab-content">
+            <div class="max-w-4xl mx-auto bg-white p-8 rounded-3xl shadow-lg text-center">
+                 <h2 class="text-3xl font-bold mb-6">محول المحاضرات الذكي</h2>
+                 <div class="border-dashed border-2 border-indigo-100 p-12 rounded-2xl hover:bg-indigo-50 cursor-pointer" onclick="document.getElementById('pdfInput').click()">
+                    <i class="fas fa-file-pdf text-6xl text-red-500 mb-4"></i>
+                    <p class="text-slate-500">ارفع ملف PDF المحاضرة لتحويله لفيديو شرح</p>
+                    <input type="file" id="pdfInput" class="hidden" accept=".pdf" onchange="handlePDFUpload(event)">
+                 </div>
+                 <div id="videoContainer" class="mt-8 hidden animate-fadeIn">
+                    <div class="aspect-video bg-slate-900 rounded-2xl flex items-center justify-center text-white" id="slideContent">
+                        <!-- Simulated Video -->
+                    </div>
+                 </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: التكليفات مع التغذية الراجعة -->
+        <div id="assignments" class="tab-content">
+            <div class="max-w-5xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div class="bg-white p-8 rounded-3xl shadow-sm border">
+                        <h2 class="text-2xl font-bold mb-6 text-indigo-900">رفع التكليف الدراسي</h2>
+                        <div class="space-y-4">
+                            <input type="text" placeholder="عنوان التكليف" class="w-full p-3 border rounded-xl outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50">
+                            <textarea placeholder="اكتب ملاحظاتك للمصحح..." class="w-full p-3 border rounded-xl h-32 bg-slate-50 outline-none"></textarea>
+                            <div class="p-6 border-2 border-dashed border-slate-200 rounded-xl text-center hover:bg-indigo-50 transition cursor-pointer" onclick="simulateFileUpload()">
+                                <i class="fas fa-upload text-3xl text-slate-400 mb-2"></i>
+                                <p id="uploadStatusText" class="text-sm">اضغط لرفع ملف التكليف</p>
+                            </div>
+                            <button id="submitAssignBtn" onclick="submitAssignment()" class="w-full bg-indigo-600 text-white py-4 rounded-xl font-bold shadow-lg hover:bg-indigo-700 transition">إرسال للتصحيح التلقائي</button>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Section -->
+                    <div id="feedbackSection" class="bg-indigo-50 p-8 rounded-3xl border border-indigo-100 opacity-50">
+                        <h3 class="text-xl font-bold mb-4 flex items-center">
+                            <i class="fas fa-comment-dots ml-2 text-indigo-600"></i>
+                            التغذية الراجعة (Feedback)
+                        </h3>
+                        <div id="feedbackContent" class="space-y-4 text-slate-700">
+                            <p class="italic text-slate-400">بانتظار رفع التكليف لتحليله...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: التقويم (تحديد المستوى + مقياس الذكاء + ضد الغش) -->
+        <div id="assessment" class="tab-content">
+            <div class="max-w-3xl mx-auto">
+                <!-- Start Screen -->
+                <div id="assessmentStart" class="bg-white p-10 rounded-3xl shadow-2xl text-center border-t-8 border-amber-400">
+                    <h2 class="text-3xl font-bold mb-4">التقويم الأكاديمي والذكاء</h2>
+                    <p class="text-slate-600 mb-8">اختبار مدمج يقيس التحصيل العلمي ومعدل الذكاء (IQ) مع رقابة صارمة.</p>
+                    
+                    <div class="bg-red-50 p-4 rounded-2xl mb-8 border border-red-100">
+                        <p class="text-red-700 font-bold text-sm">
+                            <i class="fas fa-shield-alt ml-2"></i>
+                            تحذير: مسموح بـ 3 محاولات لمس خاطئة فقط قبل إغلاق الاختبار تلقائياً.
+                        </p>
+                    </div>
+
+                    <button onclick="startExam()" class="bg-indigo-900 text-white px-12 py-4 rounded-2xl text-xl font-bold hover:scale-105 transition shadow-xl">بدء الاختبار</button>
+                </div>
+
+                <!-- Exam Interface -->
+                <div id="examInterface" class="hidden">
+                    <div class="bg-white p-6 rounded-t-3xl shadow-md border-b flex justify-between items-center">
+                        <div class="flex items-center space-x-reverse space-x-4">
+                            <div class="bg-indigo-100 text-indigo-800 px-4 py-1 rounded-full text-xs font-bold" id="qTypeLabel">التحصيل العلمي</div>
+                            <div id="cheatCounter" class="bg-red-100 text-red-700 px-4 py-1 rounded-full text-xs font-bold">المحاولات المتبقية: 3</div>
+                        </div>
+                        <div class="text-lg font-bold text-indigo-900" id="timer">05:00</div>
+                    </div>
+                    
+                    <div class="bg-slate-800 p-8 md:p-16 min-h-[450px] flex flex-col items-center justify-center relative overflow-hidden" id="examArea">
+                        <div class="bg-white p-10 rounded-2xl shadow-2xl max-w-xl w-full z-10 answer-area transform transition-all duration-300" id="questionBox">
+                            <h3 id="questionText" class="text-xl font-bold mb-8 text-center"></h3>
+                            <div id="optionsContainer" class="space-y-3"></div>
+                        </div>
+                        <!-- Detection Border -->
+                        <div class="absolute inset-0 border-[40px] border-black/10 pointer-events-none"></div>
+                    </div>
+                </div>
+
+                <!-- Result Screen -->
+                <div id="examResult" class="hidden bg-white p-12 rounded-3xl shadow-2xl text-center">
+                    <div id="finalStatusIcon" class="mb-6"></div>
+                    <h2 class="text-3xl font-bold mb-4" id="resultTitle">النتيجة النهائية</h2>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="bg-slate-50 p-4 rounded-2xl">
+                            <p class="text-xs text-slate-400">التحصيل الأكاديمي</p>
+                            <p id="academicScore" class="text-xl font-bold text-indigo-700">-</p>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-2xl">
+                            <p class="text-xs text-slate-400">مقياس الذكاء (IQ)</p>
+                            <p id="iqScore" class="text-xl font-bold text-amber-600">-</p>
+                        </div>
+                    </div>
+                    <p id="resultComment" class="text-slate-600 mb-8"></p>
+                    <button onclick="location.reload()" class="bg-slate-900 text-white px-10 py-3 rounded-xl font-bold">العودة للرئيسية</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modals -->
+    <div id="cheatModal" class="fixed inset-0 bg-black/90 z-[200] hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="bg-white p-8 rounded-3xl max-w-sm w-full text-center border-4 border-red-500">
+            <i class="fas fa-exclamation-triangle text-5xl text-red-600 mb-4"></i>
+            <h2 class="text-2xl font-bold text-red-700 mb-2">تنبيه محاولة غش!</h2>
+            <p id="cheatWarningMsg" class="text-slate-600 mb-6 font-medium"></p>
+            <button onclick="closeCheatModal()" id="cheatModalBtn" class="bg-red-600 text-white px-8 py-3 rounded-xl font-bold w-full">أكمل الاختبار بحذر</button>
+        </div>
+    </div>
+
+    <script>
+        // Tab & Menu Management
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (tabId !== 'assessment') stopExamMonitoring();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('menu-hidden');
+        }
+
+        // --- Assignments Feedback Logic ---
+        function simulateFileUpload() {
+            const text = document.getElementById('uploadStatusText');
+            text.innerHTML = '<i class="fas fa-spinner fa-spin ml-2"></i> جاري الرفع...';
+            setTimeout(() => {
+                text.innerHTML = '<i class="fas fa-check-circle text-green-500 ml-2"></i> تم رفع الملف: Assignment_V1.pdf';
+            }, 1500);
+        }
+
+        function submitAssignment() {
+            const btn = document.getElementById('submitAssignBtn');
+            const feedback = document.getElementById('feedbackSection');
+            const content = document.getElementById('feedbackContent');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-robot fa-spin ml-2"></i> جاري التحليل بالذكاء الاصطناعي...';
+            
+            setTimeout(() => {
+                feedback.classList.remove('opacity-50');
+                feedback.classList.add('bg-white', 'shadow-lg');
+                content.innerHTML = `
+                    <div class="p-4 bg-green-50 border-r-4 border-green-500 rounded-lg">
+                        <h4 class="font-bold text-green-800">نقاط القوة:</h4>
+                        <p class="text-sm">هيكلية البحث ممتازة، واستخدام المراجع الأكاديمية دقيق جداً.</p>
+                    </div>
+                    <div class="p-4 bg-amber-50 border-r-4 border-amber-500 rounded-lg">
+                        <h4 class="font-bold text-amber-800">نقاط التحسين:</h4>
+                        <p class="text-sm">تحتاج للتوسع في تحليل النتائج الإحصائية في الفصل الثالث.</p>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <span class="text-2xl font-bold text-indigo-900">الدرجة المتوقعة: 18/20</span>
+                    </div>
+                `;
+                btn.innerHTML = 'تم الإرسال والحصول على التغذية الراجعة';
+                btn.classList.replace('bg-indigo-600', 'bg-green-600');
+            }, 2500);
+        }
+
+        // --- Exam, IQ Scale & Anti-Cheat Logic ---
+        let cheatAttempts = 3;
+        let isExamActive = false;
+        let currentQIndex = 0;
+        let academicScore = 0;
+        let iqScore = 0;
+
+        const examData = [
+            // Academic Questions
+            { q: "ما هو المكون المسؤول عن معالجة البيانات في الحاسوب؟", options: ["الذاكرة RAM", "المعالج CPU", "القرص الصلب", "لوحة الأم"], type: "academic", correct: 1 },
+            { q: "أي من البروتوكولات التالية يستخدم لتأمين صفحات الويب؟", options: ["HTTP", "FTP", "HTTPS", "SMTP"], type: "academic", correct: 2 },
+            // IQ Questions
+            { q: "أكمل السلسلة: 2، 4، 8، 16، ...؟", options: ["20", "24", "32", "64"], type: "iq", correct: 2 },
+            { q: "إذا كان 'س' أكبر من 'ص'، و 'ص' أكبر من 'ع'، فهل 'س' أكبر من 'ع'؟", options: ["نعم دائماً", "لا أبداً", "أحياناً", "لا يمكن التنبؤ"], type: "iq", correct: 0 }
+        ];
+
+        function startExam() {
+            document.getElementById('assessmentStart').classList.add('hidden');
+            document.getElementById('examInterface').classList.remove('hidden');
+            isExamActive = true;
+            cheatAttempts = 3;
+            currentQIndex = 0;
+            academicScore = 0;
+            iqScore = 0;
+            updateCheatUI();
+            loadQuestion();
+            startMonitoring();
+        }
+
+        function loadQuestion() {
+            const data = examData[currentQIndex];
+            document.getElementById('qTypeLabel').innerText = data.type === "academic" ? "تقييم أكاديمي" : "مقياس الذكاء (IQ)";
+            document.getElementById('questionText').innerText = data.q;
+            
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+            data.options.forEach((opt, i) => {
+                const b = document.createElement('button');
+                b.className = "w-full p-4 border rounded-xl text-right hover:bg-indigo-50 transition font-medium text-slate-700";
+                b.innerText = opt;
+                b.onclick = () => handleAnswer(i);
+                container.appendChild(b);
+            });
+        }
+
+        function handleAnswer(i) {
+            const data = examData[currentQIndex];
+            if (i === data.correct) {
+                if (data.type === "academic") academicScore++;
+                else iqScore++;
+            }
+            
+            currentQIndex++;
+            if (currentQIndex < examData.length) {
+                loadQuestion();
+            } else {
+                finishExam(false);
+            }
+        }
+
+        function updateCheatUI() {
+            const label = document.getElementById('cheatCounter');
+            label.innerText = `المحاولات المتبقية: ${cheatAttempts}`;
+            if (cheatAttempts <= 1) label.classList.replace('bg-red-100', 'bg-red-600'), label.classList.replace('text-red-700', 'text-white');
+        }
+
+        function triggerCheatWarning() {
+            if (!isExamActive) return;
+            cheatAttempts--;
+            updateCheatUI();
+            
+            const overlay = document.getElementById('cheatOverlay');
+            overlay.classList.add('cheat-warning-active');
+            setTimeout(() => overlay.classList.remove('cheat-warning-active'), 1000);
+
+            if (cheatAttempts <= 0) {
+                finishExam(true); // Terminate exam
+            } else {
+                document.getElementById('cheatWarningMsg').innerText = `لقد لمست منطقة خارج الإطار. متبقي لك ${cheatAttempts} محاولات قبل إغلاق الامتحان.`;
+                document.getElementById('cheatModal').style.display = 'flex';
+            }
+        }
+
+        function finishExam(isCheated) {
+            isExamActive = false;
+            document.getElementById('examInterface').classList.add('hidden');
+            document.getElementById('examResult').classList.remove('hidden');
+            
+            const title = document.getElementById('resultTitle');
+            const comment = document.getElementById('resultComment');
+            const icon = document.getElementById('finalStatusIcon');
+
+            if (isCheated) {
+                icon.innerHTML = '<i class="fas fa-user-slash text-7xl text-red-600"></i>';
+                title.innerText = "تم إلغاء الامتحان!";
+                title.classList.add('text-red-600');
+                comment.innerText = "لقد تجاوزت عدد محاولات الغش المسموح بها (3 محاولات). تم إرسال تقرير بالواقعة لشؤون الطلاب.";
+                document.getElementById('academicScore').innerText = "0";
+                document.getElementById('iqScore').innerText = "0";
+            } else {
+                icon.innerHTML = '<i class="fas fa-check-circle text-7xl text-green-500"></i>';
+                document.getElementById('academicScore').innerText = `${academicScore}/2`;
+                document.getElementById('iqScore').innerText = iqScore === 2 ? "مرتفع جداً" : "متوسط";
+                comment.innerText = "تم إكمال الاختبار بنجاح. مستواك الأكاديمي والذهني متوافق مع متطلبات المسار الحالي.";
+            }
+        }
+
+        function closeCheatModal() {
+            document.getElementById('cheatModal').style.display = 'none';
+        }
+
+        function startMonitoring() {
+            const examArea = document.getElementById('examArea');
+            const questionBox = document.getElementById('questionBox');
+
+            // Detected Click Sensor
+            examArea.addEventListener('mousedown', (e) => {
+                if (isExamActive && !questionBox.contains(e.target)) {
+                    triggerCheatWarning();
+                }
+            });
+
+            // Tab Switching Detection
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden && isExamActive) triggerCheatWarning();
+            });
+        }
+
+        function stopExamMonitoring() {
+            isExamActive = false;
+        }
+
+        function handlePDFUpload(event) {
+            // Simulated PDF to Video
+            document.getElementById('videoContainer').classList.remove('hidden');
+            document.getElementById('slideContent').innerHTML = '<p class="animate-pulse text-indigo-400">جاري معالجة المحاضرة وتحويلها لفيديو...</p>';
+            setTimeout(() => {
+                document.getElementById('slideContent').innerHTML = `
+                    <div class="text-center">
+                        <i class="fas fa-play-circle text-5xl mb-4 cursor-pointer hover:text-amber-400 transition"></i>
+                        <p>فيديو شرح: ${event.target.files[0].name}</p>
+                    </div>
+                `;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
+
+
+
